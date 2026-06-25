@@ -1,0 +1,33 @@
+# Protocol Ablation -- EK100, Start-anchored (causal)
+# Cross-benchmark Start/Stop ablation -- EK100 Start V-Top1=32.33%, N-Top1=20.94%, V-MT5R=23.58%
+
+dataset: ek100
+protocol: start        # causal -- produces 0.0% leakage
+seed: 42
+
+lmdb_path: PATH/TO/EK100/RGB_LMDB
+ann_train:  PATH/TO/ANNOTATIONS/ek100_rulstm/training.csv
+ann_val:    PATH/TO/ANNOTATIONS/ek100_rulstm/validation.csv
+
+# EK100 sliding-window construction (see datasets/ek100.py and Supplementary S1)
+window_size: 5
+horizon: 3
+
+num_verbs: 97
+num_nouns: 300
+feat_dim: 1024
+hidden: 256
+
+loss_variant: ce
+label_smoothing: 0.05
+lambda: 0.5
+
+batch_size: 128
+lr: 1.0e-3
+lr_min: 1.0e-5
+weight_decay: 1.0e-2
+epochs: 30
+patience: 7
+
+checkpoint_path: results/checkpoints/protocol_ablation/ek100_start.pt
+result_path:     results/training_summaries/protocol_ablation/ek100_start.json

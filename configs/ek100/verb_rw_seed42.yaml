@@ -1,0 +1,34 @@
+# EK100 -- Cross-Entropy, seed 42 (batch_size=128)
+# EK100 multi-seed CE vs Verb-only RW experiment
+
+dataset: ek100
+protocol: start        # causal start-anchored
+seed: 42
+
+lmdb_path: PATH/TO/EK100/RGB_LMDB
+ann_train:  PATH/TO/ANNOTATIONS/ek100_rulstm/training.csv
+ann_val:    PATH/TO/ANNOTATIONS/ek100_rulstm/validation.csv
+
+# EK100-specific sliding-window construction (see datasets/ek100.py)
+# This is what produces 63,344 / 8,589 train/val samples (Supplementary S1)
+window_size: 5
+horizon: 3
+
+num_verbs: 97
+num_nouns: 300
+feat_dim: 1024
+hidden: 256
+
+loss_variant: verb_only_rw
+label_smoothing: 0.05
+lambda: 0.5
+
+batch_size: 128        # primary 3-seed comparison uses batch_size=128
+lr: 1.0e-3
+lr_min: 1.0e-5
+weight_decay: 1.0e-2
+epochs: 30
+patience: 7
+
+checkpoint_path: results/checkpoints/ek100_verb_rw_seed42.pt
+result_path:     results/training_summaries/ek100_verb_rw_seed42.json

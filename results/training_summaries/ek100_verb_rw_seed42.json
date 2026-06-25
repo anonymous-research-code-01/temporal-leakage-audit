@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "protocol": "start",
+  "loss_variant": "verb_only_rw",
+  "best_metrics": {
+    "v_mt5r": 20.36,
+    "n_mt5r": 22.05,
+    "v_top1": 31.02
+  }
+}

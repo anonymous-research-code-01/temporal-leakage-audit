@@ -1,0 +1,29 @@
+# EK55 -- Cross-Entropy, seed 42
+# EK55 seed-stability experiment
+
+dataset: ek55
+protocol: start        # causal start-anchored (Algorithm 1)
+seed: 456
+
+lmdb_path: PATH/TO/EK55/RGB_LMDB
+ann_train:  PATH/TO/ANNOTATIONS/ek55_rulstm/training.csv
+ann_val:    PATH/TO/ANNOTATIONS/ek55_rulstm/validation.csv
+
+num_verbs: 125
+num_nouns: 352
+feat_dim: 1024
+hidden: 256
+
+loss_variant: ce
+label_smoothing: 0.05
+lambda: 0.5
+
+batch_size: 64
+lr: 1.0e-3
+lr_min: 1.0e-5
+weight_decay: 1.0e-2
+epochs: 30
+patience: 7
+
+checkpoint_path: results/checkpoints/ek55_ce_seed456.pt
+result_path:     results/training_summaries/ek55_ce_seed456.json

@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "protocol": "start",
+  "loss_variant": "ce",
+  "best_metrics": {
+    "v_avg": 55.96,
+    "n_avg": 52.61
+  }
+}

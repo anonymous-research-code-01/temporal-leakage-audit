@@ -1,0 +1,30 @@
+# EGTEA Gaze+ -- Cross-Entropy, seed 42, Split 1
+# EGTEA Gaze+ CE experiment (results averaged over S1/S2/S3)
+
+dataset: egtea
+protocol: start
+seed: 42
+split_id: 1           # change to 2 or 3 for other splits
+
+lmdb_path: PATH/TO/EGTEA/TSN-C_3_egtea_action_CE_s{split}_rgb_model_best_fcfull_hd
+ann_train:  PATH/TO/ANNOTATIONS/egtea/training{split}.csv
+ann_val:    PATH/TO/ANNOTATIONS/egtea/validation{split}.csv
+
+num_verbs: 19
+num_nouns: 51
+feat_dim: 1024
+hidden: 256
+
+loss_variant: ce
+label_smoothing: 0.05
+lambda: 0.5
+
+batch_size: 64
+lr: 1.0e-3
+lr_min: 1.0e-5
+weight_decay: 1.0e-2
+epochs: 30
+patience: 7
+
+checkpoint_path: results/checkpoints/egtea_ce_s1_seed42.pt
+result_path:     results/training_summaries/egtea_ce_s1_seed42.json

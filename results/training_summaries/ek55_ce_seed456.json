@@ -1,0 +1,1 @@
+{"seed": 456, "protocol": "start", "loss_variant": "ce", "best_metrics": {"v_top1": 35.73, "n_top1": 18.94}}
